@@ -12,6 +12,13 @@ INSERT INTO COUNTRY VALUES (10, 'Tuvalu',         'Oceania',       11400,       
 INSERT INTO COUNTRY VALUES (11, 'Pakistan',       'Asia',          240500000,   1400.00, 'Y');
 INSERT INTO COUNTRY VALUES (12, 'France',         'Europe',        68200000,   44400.00, 'N');
 
+-- added in v2: host countries of the extra COP events
+INSERT INTO COUNTRY VALUES (13, 'Morocco',        'Africa',        37800000,    3700.00, 'Y');
+INSERT INTO COUNTRY VALUES (14, 'Fiji',           'Oceania',       936000,      5900.00, 'Y');
+INSERT INTO COUNTRY VALUES (15, 'Poland',         'Europe',        36700000,   22100.00, 'N');
+INSERT INTO COUNTRY VALUES (16, 'Chile',          'South America', 19600000,   17100.00, 'Y');
+INSERT INTO COUNTRY VALUES (17, 'Turkiye',        'Europe',        85300000,   13100.00, 'N');
+
 -- ---------- COP_EVENT ----------
 INSERT INTO COP_EVENT VALUES (21, 'COP21', 'Paris',           '2015-11-30', '2015-12-12', 12);
 INSERT INTO COP_EVENT VALUES (26, 'COP26', 'Glasgow',         '2021-10-31', '2021-11-13', 1);
@@ -19,6 +26,12 @@ INSERT INTO COP_EVENT VALUES (27, 'COP27', 'Sharm el-Sheikh', '2022-11-06', '202
 INSERT INTO COP_EVENT VALUES (28, 'COP28', 'Dubai',           '2023-11-30', '2023-12-13', 3);
 INSERT INTO COP_EVENT VALUES (29, 'COP29', 'Baku',            '2024-11-11', '2024-11-24', 4);
 INSERT INTO COP_EVENT VALUES (30, 'COP30', 'Belem',           '2025-11-10', '2025-11-22', 5);
+-- added in v2 (COP23 was presided by Fiji but held in Bonn; COP25 by Chile but held in Madrid)
+INSERT INTO COP_EVENT VALUES (22, 'COP22', 'Marrakech',       '2016-11-07', '2016-11-18', 13);
+INSERT INTO COP_EVENT VALUES (23, 'COP23', 'Bonn',            '2017-11-06', '2017-11-17', 14);
+INSERT INTO COP_EVENT VALUES (24, 'COP24', 'Katowice',        '2018-12-02', '2018-12-14', 15);
+INSERT INTO COP_EVENT VALUES (25, 'COP25', 'Madrid',          '2019-12-02', '2019-12-13', 16);
+INSERT INTO COP_EVENT VALUES (31, 'COP31', 'Antalya',         '2026-11-09', '2026-11-20', 17);
 
 -- ---------- ISSUE (priority 1 = low, 5 = critical) ----------
 INSERT INTO ISSUE VALUES (1, 'Fossil fuel phase-out',  'Transition away from coal, oil and gas in energy systems', 5);
@@ -30,6 +43,9 @@ INSERT INTO ISSUE VALUES (6, 'Air pollution',          'Health impact of burning
 INSERT INTO ISSUE VALUES (7, 'Water pollution',        'Industrial and sewage pollution of rivers', 3);
 INSERT INTO ISSUE VALUES (8, 'Methane emissions',      'Reducing methane from agriculture, landfill and gas leaks', 4);
 INSERT INTO ISSUE VALUES (9, 'Adaptation funding',     'Paying for flood defences, drought resistance and early warning', 4);
+-- added in v2 (two of the issues named in the coursework brief)
+INSERT INTO ISSUE VALUES (10, 'Keeping warming to 1.5C', 'Limiting global warming as close to 1.5C as possible', 5);
+INSERT INTO ISSUE VALUES (11, 'Clean energy transition', 'Speeding up the switch to renewable energy, electric transport and heat pumps', 4);
 
 -- ---------- COMMUNITY (vulnerability score 0 = safe, 10 = extremely vulnerable) ----------
 INSERT INTO COMMUNITY VALUES (1,  'Hull Estuary',            1,  260000,   4.5, 'N');
@@ -93,6 +109,13 @@ INSERT INTO CLIMATE_ACTION VALUES (13, 'Funafuti land reclamation',      10, 11,
 INSERT INTO CLIMATE_ACTION VALUES (14, 'Sindh rooftop solar for villages', 11, 12, '2025-02-01', 'Planned',      25000000.00, 'Energy');
 INSERT INTO CLIMATE_ACTION VALUES (15, 'Baku green hydrogen pilot',      4,  4,    '2025-06-01', 'Planned',     NULL,          'Energy');
 INSERT INTO CLIMATE_ACTION VALUES (16, 'Seine heat-resilient schools',   12, 13,   '2024-04-01', 'Ongoing',      12000000.00, 'Adaptation');
+-- added in v2: electric vehicles, heat pumps and trees in towns (examples from the brief)
+INSERT INTO CLIMATE_ACTION VALUES (17, 'London EV charging network',     1,  NULL, '2023-05-01', 'Ongoing',    300000000.00, 'Energy');
+INSERT INTO CLIMATE_ACTION VALUES (18, 'German heat pump subsidy',       9,  NULL, '2024-01-01', 'Ongoing',   2500000000.00, 'Energy');
+INSERT INTO CLIMATE_ACTION VALUES (19, 'Paris electric bus fleet',       12, 13,   '2022-09-01', 'Ongoing',    400000000.00, 'Energy');
+INSERT INTO CLIMATE_ACTION VALUES (20, 'Olkaria geothermal expansion',   8,  NULL, '2021-03-01', 'Completed',   900000000.00, 'Energy');
+INSERT INTO CLIMATE_ACTION VALUES (21, 'Delhi trees in towns',           6,  6,    '2024-06-01', 'Ongoing',      5000000.00, 'Adaptation');
+INSERT INTO CLIMATE_ACTION VALUES (22, 'Hull street trees and green roofs', 1, 1,   '2025-04-01', 'Planned',      3500000.00, 'Adaptation');
 
 -- ---------- ENERGY_ACTION (subclass) ----------
 INSERT INTO ENERGY_ACTION VALUES (1,  'Offshore wind',   3600.00, 5000000.00);
@@ -102,6 +125,11 @@ INSERT INTO ENERGY_ACTION VALUES (7,  'Solar PV',        5000.00, 6500000.00);
 INSERT INTO ENERGY_ACTION VALUES (11, 'Onshore wind',     310.00,  740000.00);
 INSERT INTO ENERGY_ACTION VALUES (14, 'Rooftop solar',     45.00,   40000.00);
 INSERT INTO ENERGY_ACTION VALUES (15, 'Green hydrogen',    20.00,   NULL);
+-- added in v2
+INSERT INTO ENERGY_ACTION VALUES (17, 'EV charging',       150.00,  120000.00);
+INSERT INTO ENERGY_ACTION VALUES (18, 'Heat pumps',        NULL,    900000.00);
+INSERT INTO ENERGY_ACTION VALUES (19, 'Electric buses',    NULL,     45000.00);
+INSERT INTO ENERGY_ACTION VALUES (20, 'Geothermal',        140.00,  600000.00);
 
 -- ---------- ADAPTATION_ACTION (subclass) ----------
 INSERT INTO ADAPTATION_ACTION VALUES (2,  'Flood defence',          120000);
@@ -113,3 +141,55 @@ INSERT INTO ADAPTATION_ACTION VALUES (10, 'Cyclone shelters',       180000);
 INSERT INTO ADAPTATION_ACTION VALUES (12, 'Flood early warning',     56000);
 INSERT INTO ADAPTATION_ACTION VALUES (13, 'Land reclamation',         4000);
 INSERT INTO ADAPTATION_ACTION VALUES (16, 'Heat-resilient buildings', 45000);
+-- added in v2
+INSERT INTO ADAPTATION_ACTION VALUES (21, 'Urban trees',          300000);
+INSERT INTO ADAPTATION_ACTION VALUES (22, 'Urban trees',           60000);
+
+-- ---------- EVENT_ISSUE (added in v2: which issues were central at each COP) ----------
+INSERT INTO EVENT_ISSUE VALUES (21, 10);
+INSERT INTO EVENT_ISSUE VALUES (21, 3);
+INSERT INTO EVENT_ISSUE VALUES (22, 3);
+INSERT INTO EVENT_ISSUE VALUES (23, 5);
+INSERT INTO EVENT_ISSUE VALUES (24, 10);
+INSERT INTO EVENT_ISSUE VALUES (25, 5);
+INSERT INTO EVENT_ISSUE VALUES (26, 1);
+INSERT INTO EVENT_ISSUE VALUES (26, 4);
+INSERT INTO EVENT_ISSUE VALUES (26, 8);
+INSERT INTO EVENT_ISSUE VALUES (27, 2);
+INSERT INTO EVENT_ISSUE VALUES (27, 9);
+INSERT INTO EVENT_ISSUE VALUES (28, 1);
+INSERT INTO EVENT_ISSUE VALUES (28, 2);
+INSERT INTO EVENT_ISSUE VALUES (29, 3);
+INSERT INTO EVENT_ISSUE VALUES (30, 4);
+INSERT INTO EVENT_ISSUE VALUES (30, 11);
+INSERT INTO EVENT_ISSUE VALUES (31, 10);
+INSERT INTO EVENT_ISSUE VALUES (31, 9);
+
+-- ---------- ACTION_ISSUE (added in v2: which issues each action addresses) ----------
+INSERT INTO ACTION_ISSUE VALUES (1, 11);
+INSERT INTO ACTION_ISSUE VALUES (1, 1);
+INSERT INTO ACTION_ISSUE VALUES (2, 9);
+INSERT INTO ACTION_ISSUE VALUES (3, 11);
+INSERT INTO ACTION_ISSUE VALUES (4, 5);
+INSERT INTO ACTION_ISSUE VALUES (5, 11);
+INSERT INTO ACTION_ISSUE VALUES (6, 9);
+INSERT INTO ACTION_ISSUE VALUES (6, 7);
+INSERT INTO ACTION_ISSUE VALUES (7, 11);
+INSERT INTO ACTION_ISSUE VALUES (8, 9);
+INSERT INTO ACTION_ISSUE VALUES (9, 5);
+INSERT INTO ACTION_ISSUE VALUES (10, 2);
+INSERT INTO ACTION_ISSUE VALUES (11, 11);
+INSERT INTO ACTION_ISSUE VALUES (12, 9);
+INSERT INTO ACTION_ISSUE VALUES (13, 5);
+INSERT INTO ACTION_ISSUE VALUES (13, 2);
+INSERT INTO ACTION_ISSUE VALUES (14, 11);
+INSERT INTO ACTION_ISSUE VALUES (15, 1);
+INSERT INTO ACTION_ISSUE VALUES (16, 9);
+INSERT INTO ACTION_ISSUE VALUES (17, 6);
+INSERT INTO ACTION_ISSUE VALUES (17, 11);
+INSERT INTO ACTION_ISSUE VALUES (18, 11);
+INSERT INTO ACTION_ISSUE VALUES (19, 6);
+INSERT INTO ACTION_ISSUE VALUES (20, 11);
+INSERT INTO ACTION_ISSUE VALUES (21, 6);
+INSERT INTO ACTION_ISSUE VALUES (21, 9);
+INSERT INTO ACTION_ISSUE VALUES (22, 9);
